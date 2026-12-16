@@ -5,6 +5,7 @@ import {
   check,
   date,
   index,
+  integer,
   jsonb,
   numeric,
   pgEnum,
@@ -169,6 +170,14 @@ export const demoClock = pgTable(
   },
   (table) => [check("demo_clock_singleton", sql`${table.id} = 1`)],
 );
+
+// Idempotency log for demo clock changes (one row per accepted advance request).
+export const demoClockChanges = pgTable("demo_clock_changes", {
+  idempotencyKey: varchar("idempotency_key", { length: 120 }).primaryKey(),
+  minutes: integer("minutes").notNull(),
+  resultingNow: timestamp("resulting_now", { withTimezone: true, mode: "date" }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull(),
+});
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),

@@ -356,6 +356,7 @@ export function buildManualParsedSearch(input: {
   bathroomType?: HardFields["bathroomType"];
   hardCurfew?: HardFields["curfewPolicy"];
   hardOwnerLivesOnSite?: boolean | null;
+  availableFrom?: string | null;
   softKeys?: SearchSoftPreference["key"][];
 }): ParsedSearch {
   const locationText = input.locationQuery?.trim() ?? "";
@@ -403,6 +404,9 @@ export function buildManualParsedSearch(input: {
   if (input.hardOwnerLivesOnSite === false) {
     parts.push("wajib pemilik tidak tinggal di lokasi");
   }
+  if (input.availableFrom) {
+    parts.push(`tersedia mulai ${input.availableFrom}`);
+  }
   const summary = parts.length > 0 ? parts.join(", ") : "Semua kos aktif di Malang";
   return ParsedSearchSchema.parse({
     location: { ...location, radiusMeters: null },
@@ -411,7 +415,7 @@ export function buildManualParsedSearch(input: {
       maxMonthlyPrice: input.maxMonthlyPrice ?? null,
       requiredAmenities: input.requiredAmenities ?? [],
       bathroomType: input.bathroomType ?? null,
-      availableFrom: null,
+      availableFrom: input.availableFrom ?? null,
       curfewPolicy: input.hardCurfew ?? null,
       ownerLivesOnSite: input.hardOwnerLivesOnSite ?? null,
     },
