@@ -1,4 +1,4 @@
-import type { ActorType, BookingStatus } from "@/server/db/schema";
+import type { ActorType, BookingStatus } from "../../server/db/schema.ts";
 
 export type BookingActor = {
   type: ActorType;

@@ -1,0 +1,61 @@
+{
+  "notes": "Label direktori tempat saja. Koordinat sengaja null: tidak ada jarak yang dihitung dalam demo. Tempat fiktif ditandai fictional=true; tempat nyata hanya nama dan kota tanpa klaim koordinat.",
+  "places": [
+    {
+      "placeId": "smk-telkom-malang",
+      "name": "SMK Telkom Malang",
+      "area": null,
+      "city": "Malang",
+      "fictional": false,
+      "coordinates": null
+    },
+    {
+      "placeId": "kampus-demo-malang",
+      "name": "Kampus Demo Malang",
+      "area": "Lowokwaru",
+      "city": "Malang",
+      "fictional": true,
+      "coordinates": null
+    },
+    {
+      "placeId": "sma-demo-malang",
+      "name": "SMA Demo Malang",
+      "area": "Lowokwaru",
+      "city": "Malang",
+      "fictional": true,
+      "coordinates": null
+    },
+    {
+      "placeId": "polinema",
+      "name": "Politeknik Negeri Malang",
+      "area": null,
+      "city": "Malang",
+      "fictional": false,
+      "coordinates": null
+    },
+    {
+      "placeId": "universitas-brawijaya",
+      "name": "Universitas Brawijaya",
+      "area": null,
+      "city": "Malang",
+      "fictional": false,
+      "coordinates": null
+    },
+    {
+      "placeId": "universitas-negeri-malang",
+      "name": "Universitas Negeri Malang",
+      "area": null,
+      "city": "Malang",
+      "fictional": false,
+      "coordinates": null
+    },
+    {
+      "placeId": "uin-maliki-malang",
+      "name": "UIN Maliki Malang",
+      "area": null,
+      "city": "Malang",
+      "fictional": false,
+      "coordinates": null
+    }
+  ]
+}

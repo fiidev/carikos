@@ -1,0 +1,1 @@
+ALTER TABLE "listings" ADD COLUMN "unknown_amenities" text[] DEFAULT '{}'::text[] NOT NULL;

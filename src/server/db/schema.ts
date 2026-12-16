@@ -220,6 +220,13 @@ export const listings = pgTable(
     curfewTime: time("curfew_time"),
     guestPolicy: guestPolicyEnum("guest_policy").notNull().default("UNKNOWN"),
     bathroomType: bathroomTypeEnum("bathroom_type").notNull().default("UNKNOWN"),
+    // False when the source has no structured facility data (absence means unknown, not "none").
+    amenitiesKnown: boolean("amenities_known").notNull().default(true),
+    // Individual facility keys explicitly recorded as unverified/unknown for this listing.
+    unknownAmenities: text("unknown_amenities")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     isActive: boolean("is_active").notNull().default(true),
     verificationStatus: verificationStatusEnum("verification_status")
       .notNull()
@@ -239,7 +246,7 @@ export const listings = pgTable(
       table.areaName,
       table.genderPolicy,
     ),
-    index("listings_source_key_idx").on(table.source, table.sourceListingKey),
+    uniqueIndex("listings_source_key_unique").on(table.source, table.sourceListingKey),
     index("listings_owner_idx").on(table.ownerId),
   ],
 );
@@ -253,7 +260,8 @@ export const rooms = pgTable(
       .references(() => listings.id, { onDelete: "restrict" }),
     roomName: varchar("room_name", { length: 80 }).notNull(),
     monthlyPrice: bigint("monthly_price", { mode: "number" }).notNull(),
-    depositAmount: bigint("deposit_amount", { mode: "number" }).notNull().default(0),
+    // Nullable: imported rows do not know the deposit; null is not zero.
+    depositAmount: bigint("deposit_amount", { mode: "number" }),
     roomSizeM2: numeric("room_size_m2", { precision: 6, scale: 2, mode: "number" }),
     // Capacity is nullable because scraped listings usually do not state it.
     capacity: smallint("capacity"),

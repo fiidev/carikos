@@ -14,7 +14,8 @@
     "db:down": "podman-compose -f compose.yaml down",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "node seed/index.ts"
+    "db:seed": "node seed/index.ts",
+    "import:malang": "node scripts/import-malang.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

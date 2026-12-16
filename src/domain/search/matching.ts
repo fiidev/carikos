@@ -9,7 +9,7 @@ import type {
   CurfewPolicy,
   GenderPolicy,
   GuestPolicy,
-} from "@/server/db/schema.ts";
+} from "../../server/db/schema.ts";
 import type { ParsedSearch, SearchSoftKey } from "./schema.ts";
 
 export type MatchState = "MATCH" | "MISMATCH" | "UNKNOWN" | "NOT_APPLICABLE";
@@ -38,6 +38,8 @@ export type ListingMatchInput = {
   amenities: string[];
   // False when the source has no structured facility field at all (absence = unknown, not mismatch).
   amenitiesKnown: boolean;
+  // Specific facility keys whose status is explicitly unknown for this listing.
+  unknownAmenities: string[];
   // Lowest monthly price among active rooms, null when no priced room exists.
   minMonthlyPrice: number | null;
   maxRoomSizeM2: number | null;
@@ -158,7 +160,7 @@ function evaluateAmenities(listing: ListingMatchInput, query: ParsedSearch): Mat
         label: `${label} tercantum pada listing.`,
         sourceField,
       });
-    } else if (!listing.amenitiesKnown) {
+    } else if (listing.unknownAmenities.includes(key) || !listing.amenitiesKnown) {
       reasons.push({
         key: `amenity:${key}`,
         kind: "HARD",

@@ -15,6 +15,7 @@ function listing(overrides: Partial<ListingMatchInput> & { listingId: string; sl
     bathroomType: "PRIVATE",
     amenities: ["WIFI", "AC"],
     amenitiesKnown: true,
+    unknownAmenities: [],
     minMonthlyPrice: 1_150_000,
     maxRoomSizeM2: 12,
     source: "FICTIONAL_SEED",
