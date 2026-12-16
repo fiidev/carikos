@@ -1,0 +1,20 @@
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    container_name: kos-platform-db
+    environment:
+      POSTGRES_USER: kos
+      POSTGRES_PASSWORD: kos
+      POSTGRES_DB: kos_platform
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - kos-platform-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kos -d kos_platform"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  kos-platform-pgdata:
